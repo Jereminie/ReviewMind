@@ -41,3 +41,17 @@ print(classification_report(y_test, y_pred))
 
 print("\n혼동 행렬:")
 print(confusion_matrix(y_test, y_pred))
+
+# 오분류 리뷰 확인
+errors = test_data.copy()
+
+errors["predicted"] = y_pred
+
+errors = errors[
+    errors["label"] != errors["predicted"]
+]
+
+print("\n오분류된 리뷰 10개")
+print(
+    errors.sample(10, random_state=42).to_string(index=False)
+)
