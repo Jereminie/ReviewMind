@@ -4,6 +4,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
+from sklearn.svm import LinearSVC
 
 # 데이터 불러오기
 train_data = pd.read_csv("data/processed/train.csv")
@@ -22,7 +23,7 @@ model = Pipeline([
         min_df = 2,
         max_features=100000
     )),
-    ("classifier", LogisticRegression(max_iter=1000))
+    ("classifier", LinearSVC())
 ])
 
 # 모델 학습
