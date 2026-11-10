@@ -23,7 +23,7 @@ model = Pipeline([
         min_df = 2,
         max_features=100000
     )),
-    ("classifier", LinearSVC())
+    ("classifier", LogisticRegression(C = 10, max_iter=1000))
 ])
 
 # 모델 학습
@@ -48,11 +48,33 @@ errors = test_data.copy()
 
 errors["predicted"] = y_pred
 
-errors = errors[
-    errors["label"] != errors["predicted"]
+# errors = errors[
+#     errors["label"] != errors["predicted"]
+# ]
+
+# False Negetive
+fn = errors[
+    (errors["label"] == 1) &
+    (errors["predicted"] == 0)
 ]
 
-print("\n오분류된 리뷰 10개")
-print(
-    errors.sample(10, random_state=42).to_string(index=False)
-)
+# False Positive
+fp = errors[
+    (errors["label"] == 0) &
+    (errors["predicted"] == 1)
+]
+
+print("\n오분류 유형별 개수")
+print("False Positive", len(fp))
+print("False Negative", len(fn))
+
+print("\nFalse Positive 예시")
+print(fp.sample(10, random_state=42).to_string(index=False))
+
+print("\nFalse Negative 예시")
+print(fn.sample(10, random_state=42).to_string(index=False))
+
+# print("\n오분류된 리뷰 10개")
+# print(
+#     errors.sample(10, random_state=42).to_string(index=False)
+# )
