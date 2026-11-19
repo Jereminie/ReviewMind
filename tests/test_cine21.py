@@ -1,0 +1,112 @@
+import requests
+from bs4 import BeautifulSoup
+import pandas as pd
+import math
+
+url = "https://cine21.com/movie/nzreview/list"
+
+
+    
+
+def get_review_html(movie_id, page):
+    data = {
+    "table" : "movie",
+    "movie_id" : movie_id,
+    "selector" : "#netizen_review_area",
+    "page" : page
+    }
+
+    response = requests.post(url, data = data)
+
+    return response.text
+
+def parse_reviews(html):
+    soup = BeautifulSoup(html, "html.parser")
+
+    reviews = soup.find_all("div", class_ = "comment")
+    ratings = soup.find_all("p", class_ = "num")
+
+    data = []
+
+    for rating, review in zip(ratings, reviews):
+        data.append({
+            "rating": int(rating.text.strip()),
+            "review": review.text.strip()
+            })
+
+    for item in data:
+        if "\n" in item["review"]:
+            item["review"] = review.text.strip().replace("\n", " ").replace("\r", " ")
+
+    return data
+
+# html = get_review_html("41064", 1)
+# data = parse_reviews(html)
+
+# print(data[:2])
+
+def save_reviews(data, filename):
+    df = pd.DataFrame(data)
+
+    df.to_csv(
+        filename,
+        index = False,
+        encoding = "utf-8-sig"
+    )
+
+# count = soup.find("span", class_ = "count")
+# total_reviews = int(count.text.strip().replace("(", "").replace(")", ""))
+
+def collect_reviews(movie_id):
+    page = 1
+    all_reviews = []
+
+    while True:
+        html = get_review_html(movie_id, page)
+        data = parse_reviews(html)
+
+        if not data:
+            break
+
+        for review in data:
+            review["movie_id"] = movie_id
+
+        all_reviews.extend(data)
+        page += 1
+
+    return all_reviews
+
+# reviews = collect_reviews("41064")
+# print(len(reviews))
+
+# html = get_review_html("41064", 1)
+# data = parse_reviews(html)
+
+save_reviews(collect_reviews("41064"), "cine21_reviews.csv")
+
+# print(len(all_reviews))
+# print(all_reviews[:3])
+
+# html = get_review_html("41064", 1)
+
+# print(html[:1000])
+
+# print(len(ratings))
+# print(len(reviews))
+
+# print(data[:2])
+
+# print(df.head())
+
+
+# for rating, review in zip(ratings, reviews):
+#     print(rating.text.strip(), review.text.strip())
+
+# print(rating.text.strip())
+
+# for review in reviews:
+#     print(review.text.strip())
+
+
+# print(response.status_code)
+# print(response.text[:1000])
