@@ -7,6 +7,8 @@ venv/
 # Data
 data/raw/
 data/processed/
+
+# CSV data
 *.csv
 
 # Environment variables
