@@ -76,13 +76,20 @@ def collect_reviews(movie_id):
 
     return all_reviews
 
+movie_ids = ["41064", "28439"]
+all_reviews = []
+
+for movie_id in movie_ids:
+    reviews = collect_reviews(movie_id)
+    all_reviews.extend(reviews)
+
+save_reviews(all_reviews, "cine21_reviews.csv")
+
 # reviews = collect_reviews("41064")
 # print(len(reviews))
 
 # html = get_review_html("41064", 1)
 # data = parse_reviews(html)
-
-save_reviews(collect_reviews("41064"), "cine21_reviews.csv")
 
 # print(len(all_reviews))
 # print(all_reviews[:3])
