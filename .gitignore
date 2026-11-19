@@ -8,6 +8,9 @@ venv/
 data/raw/
 data/processed/
 
+# CSV data
+*.csv
+
 # Environment variables
 .env
 
