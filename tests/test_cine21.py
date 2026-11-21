@@ -7,7 +7,7 @@ url = "https://cine21.com/movie/nzreview/list"
 
 
     
-
+# html 불러오기
 def get_review_html(movie_id, page):
     data = {
     "table" : "movie",
@@ -20,6 +20,7 @@ def get_review_html(movie_id, page):
 
     return response.text
 
+# 리뷰와 평점 
 def parse_reviews(html):
     soup = BeautifulSoup(html, "html.parser")
 
@@ -45,6 +46,7 @@ def parse_reviews(html):
 
 # print(data[:2])
 
+# 데이터프레임 저장
 def save_reviews(data, filename):
     df = pd.DataFrame(data)
 
@@ -57,6 +59,7 @@ def save_reviews(data, filename):
 # count = soup.find("span", class_ = "count")
 # total_reviews = int(count.text.strip().replace("(", "").replace(")", ""))
 
+# 페이지, 영화 별 리뷰 모으기
 def collect_reviews(movie_id):
     page = 1
     all_reviews = []
@@ -76,7 +79,8 @@ def collect_reviews(movie_id):
 
     return all_reviews
 
-movie_ids = ["41064", "28439"]
+movie_ids = ["41064", "28439", "61806", "48621", "63019", "8724", "63329", "18729", "62794", "14535", "41610", "2232", "8822", "44965", "38084", 
+"63054"]
 all_reviews = []
 
 for movie_id in movie_ids:
