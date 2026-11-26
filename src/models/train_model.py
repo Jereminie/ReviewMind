@@ -1,5 +1,5 @@
 import pandas as pd
-
+import joblib
 from sklearn.pipeline import Pipeline
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
@@ -50,8 +50,8 @@ result["positive_probability"] = y_proba[:,1]
 # 예츨이 틀린 리뷰 추출
 wrong = result[result["actual"] != result["predicted"]]
 
-print(wrong.head())
-print("\n오분류 개수: ", len(wrong))
+# print(wrong.head())
+# print("\n오분류 개수: ", len(wrong))
 
 high_confidence_wrong = wrong[
     (wrong["positive_probability"] >= 0.9) |
@@ -72,10 +72,15 @@ high_confidence_wrong = high_confidence_wrong.sort_values(
     ascending = False
 )
 
-print(high_confidence_wrong[
-    ["document", "actual", "predicted", "confidence"]
-    ].head(20))
-print("높은 확신으로 틀린 개수: ", len(high_confidence_wrong))
+joblib.dump(model, "src/models/logistic_regression_pipeline.pkl")
+print("모델 저장 완료")
+
+# print(high_confidence_wrong[
+#     ["document", "actual", "predicted", "confidence"]
+#     ].head(20))
+# print("높은 확신으로 틀린 개수: ", len(high_confidence_wrong))
+
+
 
 # # 성능 평가
 # print("\n정확도:", accuracy_score(y_test, y_pred))
